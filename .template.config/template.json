@@ -1,0 +1,72 @@
+{
+    "$schema": "https://json.schemastore.org/template",
+    "author": "ierdna",
+    "classifications": [
+        "Magnetar",
+        "Library"
+    ],
+    "description": "Magnetar (https://magnetar.gniady.dev/) template for a bot implementation.",
+    "identity": "dev.ierdna.magnetar.csharp-bot-template",
+    "name": "Magnetar Bot Template",
+    "shortName": "magnetar-bot",
+    "preferNameDirectory": false,
+    "sourceName": "MagnetarWrapper",
+    "tags": {
+        "language": "C#",
+        "type": "solution"
+    },
+    "symbols": {
+        "magnetarWorkDir": {
+            "type": "parameter",
+            "description": "Filepath to Magnetar's working directory. This directory must include Magnetar's executable and the bot.wit file.",
+            "datatype": "text",
+            "defaultValue": ""
+        },
+        "magnetarWorkDirEscaped": {
+            "type": "derived",
+            "valueSource": "magnetarWorkDir",
+            "valueTransform": "EscapeBackslashes",
+            "replaces": "MAGNETAR_WORKING_DIRECTORY"
+        },
+        "startingFiles": {
+            "type": "parameter",
+            "datatype": "choice",
+            "defaultValue": "example",
+            "description": "Starting files to include in the project.",
+            "choices": [
+                {
+                    "choice": "example",
+                    "description": "Includes example code for a bot implementation as well as a Vector.cs and Debug.cs helper wrapper classes."
+                },
+                {
+                    "choice": "clean",
+                    "description": "Includes no example code but a Vector.cs and Debug.cs helper wrapper classes."
+                },
+                {
+                    "choice": "empty",
+                    "description": "Includes nothing but the called class (BotImpl.cs)."
+                }
+            ]
+        }
+    },
+    "forms": {
+        "EscapeBackslashes": {
+            "identifier": "replace",
+            "pattern": "(?<!\\\\)\\\\(?!\\\\)",
+            "replacement": "\\\\"
+        }
+    },
+    "sources": [
+        {
+            "modifiers": [
+                {
+                    "condition": "(startingFiles == 'empty')",
+                    "exclude": [
+                        "MagnetarWrapper/Core/Extensions/VectorExtensions.cs",
+                        "MagnetarWrapper/Core/Debug.cs"
+                    ]
+                }
+            ]
+        }
+    ]
+}

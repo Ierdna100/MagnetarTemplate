@@ -1,0 +1,10 @@
+{
+    "profiles": {
+      "Run Simulation": {
+        "commandName": "Executable",
+        "executablePath": "MAGNETAR_WORKING_DIRECTORY\\magnetar.exe",
+        "commandLineArgs": "view combat --bot \"$(ProjectDir)bin\\$(Configuration)\\net10.0\\wasi-wasm\\publish\\$(AssemblyName).wasm\"",
+        "workingDirectory": "MAGNETAR_WORKING_DIRECTORY"
+      }
+    }
+}
